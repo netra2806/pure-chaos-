@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Hero — asymmetrical oversized typography + floating chrome subject
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 280svh;
+}
+
+/* Reduced-motion: no long scrubbed transition, so shorten the scroll runway. */
+.hero--reduced {
+  height: 140svh;
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  padding: var(--gutter);
+}
+
+/* Invisible interaction zone over the chrome subject so the cursor can switch
+   into its "agitate" state when the pointer is over the sculpture. */
+.hero__subject-zone {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(62vmin, 620px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* --- Words --------------------------------------------------------------- */
+
+.hero__word {
+  position: absolute;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 15.5vw, 15rem);
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__word--pure {
+  top: clamp(10vh, 12vh, 16vh);
+  left: var(--gutter);
+  text-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+
+/* The chrome gradient lives on each letter rather than the parent: the letter
+   spans are animated individually by GSAP, and a composited child breaks
+   `background-clip: text` on an ancestor. Per-letter clipping is immune. */
+.hero__word--pure .hero__letter {
+  background-image: linear-gradient(178deg, #ffffff 4%, #d3d9de 34%, #8a929a 62%, #3a4045 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__word--chaos {
+  right: var(--gutter);
+  bottom: clamp(16vh, 20vh, 26vh);
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(232, 236, 240, 0.85);
+  text-align: right;
+}
+
+.hero__word--chaos .hero__mark {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 0.16em;
+  font-weight: 700;
+  vertical-align: super;
+  letter-spacing: 0;
+  color: var(--lime);
+  -webkit-text-stroke: 0;
+}
+
+.hero__letter {
+  display: inline-block;
+}
+
+/* --- Subtitle ------------------------------------------------------------ */
+
+.hero__subtitle {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(4.5rem, 8vh, 7rem);
+  max-width: min(38ch, 46vw);
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.95vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--chrome);
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--lime);
+  will-change: transform, opacity;
+}
+
+.hero__subtitle b {
+  display: block;
+  margin-top: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--chrome-dim);
+}
+
+/* --- Experimental labels ------------------------------------------------- */
+
+.hero__labels {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  list-style: none;
+  pointer-events: none;
+}
+
+.hero__label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.48rem, 0.66vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--chrome-dim);
+  will-change: transform, opacity;
+}
+
+.hero__label::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.hero__label b {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.hero__label--tl {
+  top: calc(var(--gutter) + 0.5rem);
+  left: var(--gutter);
+}
+
+.hero__label--tr {
+  top: calc(var(--gutter) + 0.5rem);
+  right: var(--gutter);
+  text-align: right;
+  align-items: flex-end;
+}
+
+.hero__label--ml {
+  top: 44%;
+  left: calc(var(--gutter) * 0.6);
+}
+
+.hero__label--mr {
+  top: 30%;
+  right: calc(var(--gutter) * 0.6);
+  text-align: right;
+  align-items: flex-end;
+  color: var(--blood);
+}
+
+.hero__label--bl {
+  bottom: 22vh;
+  left: var(--gutter);
+}
+
+.hero__label--br {
+  bottom: calc(var(--gutter) + 2.4rem);
+  right: var(--gutter);
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* --- Reticle / crosshair marks ------------------------------------------- */
+
+.hero__reticle {
+  position: absolute;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero__reticle::before,
+.hero__reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(232, 236, 240, 0.55);
+}
+
+.hero__reticle::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.hero__reticle::after {
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 1px;
+}
+
+.hero__reticle--a {
+  top: 52%;
+  left: 22%;
+}
+
+.hero__reticle--b {
+  bottom: 30%;
+  right: 26%;
+  border-color: var(--blood);
+}
+
+/* --- Scroll indicator ---------------------------------------------------- */
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: var(--gutter);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--chrome-dim);
+  will-change: opacity, transform;
+}
+
+.hero__scroll-track {
+  position: relative;
+  width: 1px;
+  height: 74px;
+  background: linear-gradient(180deg, rgba(232, 236, 240, 0.35), rgba(232, 236, 240, 0));
+  overflow: hidden;
+}
+
+.hero__scroll-thumb {
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 1px;
+  height: 34%;
+  background: var(--lime);
+  animation: scrollThumb 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes scrollThumb {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(300%);
+    opacity: 0;
+  }
+}
+
+/* --- Scroll-driven progress readout -------------------------------------- */
+
+.hero__hud {
+  position: absolute;
+  left: 50%;
+  top: var(--gutter);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--chrome-dim);
+}
+
+.hero__hud-bar {
+  position: relative;
+  width: clamp(90px, 16vw, 220px);
+  height: 1px;
+  background: rgba(232, 236, 240, 0.18);
+}
+
+.hero__hud-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--lime), var(--blood));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hero__hud-value {
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2ch;
+}
+
+/* --- Chaos statement that rises during the transition -------------------- */
+
+.hero__strike {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: min(78vw, 900px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--paper);
+  will-change: transform, opacity;
+}
+
+.hero__strike em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+@media (max-width: 900px) {
+  .hero__word {
+    white-space: normal;
+    font-size: clamp(3.4rem, 20vw, 8rem);
+    line-height: 0.8;
+  }
+
+  .hero__word--pure {
+    top: 16vh;
+  }
+
+  .hero__word--chaos {
+    bottom: 30vh;
+  }
+
+  .hero__subtitle {
+    max-width: 62vw;
+    letter-spacing: 0.18em;
+    bottom: 6.5rem;
+  }
+
+  .hero__label--ml,
+  .hero__label--mr {
+    display: none;
+  }
+
+  .hero__reticle--a,
+  .hero__reticle--b {
+    display: none;
+  }
+
+  .hero__hud {
+    top: auto;
+    bottom: 4.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__label--bl {
+    bottom: 18vh;
+  }
+
+  .hero__label--br {
+    display: none;
+  }
+}

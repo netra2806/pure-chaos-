@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Preloader — black void, distorted typography, counting percentage
+   ========================================================================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--gutter);
+  /* Transparent root: the two blades below are the opaque black curtain, so
+     splitting them apart genuinely reveals the live page underneath. */
+  background: transparent;
+  overflow: hidden;
+}
+
+.loader__noise {
+  position: absolute;
+  inset: -30%;
+  z-index: 2;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  animation: grainShift 0.75s steps(3) infinite;
+}
+
+.loader__head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.loader__center {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  text-align: center;
+}
+
+.loader__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 15vw, 13rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--chrome);
+  filter: url(#chaos-distort);
+  will-change: transform, filter;
+}
+
+.loader__title span {
+  display: block;
+}
+
+.loader__title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--lime);
+}
+
+.loader__glyphs {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--chrome-deep);
+  max-width: 60ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.loader__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.loader__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 7rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__counter sup {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--chrome-dim);
+}
+
+.loader__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--gutter) - 6px);
+  z-index: 3;
+  height: 1px;
+  background: rgba(232, 236, 240, 0.14);
+  overflow: hidden;
+}
+
+.loader__bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--lime), var(--blood));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.loader__blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #020202;
+  z-index: 1;
+  will-change: transform;
+}
+
+.loader__blade--top {
+  top: 0;
+}
+
+.loader__blade--bottom {
+  bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .loader__glyphs {
+    white-space: normal;
+    max-width: 32ch;
+  }
+}

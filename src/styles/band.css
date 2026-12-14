@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Transition band — the bridge from hero into the rest of the experience
+   ========================================================================== */
+
+.band {
+  position: relative;
+  padding: clamp(6rem, 16vh, 12rem) 0 clamp(4rem, 10vh, 8rem);
+  overflow: hidden;
+}
+
+.band__marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(232, 236, 240, 0.14);
+  border-bottom: 1px solid rgba(232, 236, 240, 0.14);
+  padding: clamp(0.4rem, 1.4vh, 1rem) 0;
+  user-select: none;
+}
+
+.band__track {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.band__track span {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 236, 240, 0.55);
+}
+
+.band__track span:nth-child(4n + 2) {
+  color: var(--lime);
+  -webkit-text-stroke: 0;
+}
+
+.band__track span:nth-child(4n + 4) {
+  color: var(--blood);
+  -webkit-text-stroke: 0;
+}
+
+/* Two identical tracks sit side by side; each moves exactly its own width,
+   which produces a seamless infinite loop. */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.burst-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(60% 50% at 50% 60%, rgba(201, 255, 22, 0.55) 0%, rgba(201, 255, 22, 0) 70%),
+    radial-gradient(40% 40% at 20% 30%, rgba(255, 74, 23, 0.4) 0%, rgba(255, 74, 23, 0) 70%);
+}
+
+.band__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.4rem, 3vw, 3rem);
+  padding: clamp(3rem, 10vh, 7rem) var(--gutter) 0;
+}
+
+.band__statement {
+  grid-column: 2 / span 6;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.5vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--chrome);
+  text-transform: uppercase;
+}
+
+.band__statement strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--lime);
+}
+
+.band__aside {
+  grid-column: 9 / span 4;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--chrome-dim);
+}
+
+.band__aside-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(232, 236, 240, 0.1);
+}
+
+.band__aside-row b {
+  color: var(--chrome);
+  font-weight: 700;
+}
+
+.band__next {
+  position: relative;
+  margin: clamp(4rem, 12vh, 9rem) var(--gutter) 0;
+  padding-top: clamp(1.6rem, 4vh, 3rem);
+  border-top: 1px solid rgba(232, 236, 240, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.band__next-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.band__next-title span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--lime);
+}
+
+.band__next-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  text-align: right;
+}
+
+.band__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgba(232, 236, 240, 0.35);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--chrome);
+  background: rgba(232, 236, 240, 0.02);
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.band__cta:hover,
+.band__cta:focus-visible {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #000;
+  outline: none;
+}
+
+.band__cta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.band__end {
+  padding: clamp(4rem, 10vh, 7rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--chrome-deep);
+}
+
+@media (max-width: 900px) {
+  .band__statement {
+    grid-column: 1 / -1;
+  }
+
+  .band__aside {
+    grid-column: 1 / -1;
+  }
+
+  .band__next-meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band__track {
+    animation: none;
+  }
+}
